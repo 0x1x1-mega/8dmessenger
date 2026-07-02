@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>FriendChat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h1>FriendChat</h1>
+      <input id="username-input" type="text" placeholder="Pick a username" maxlength="24" />
+      <button id="join-btn">Join</button>
+      <p id="login-error" class="error"></p>
+      <a href="#" id="advanced-toggle" class="advanced-toggle">Advanced: change server address</a>
+      <input id="server-input" type="text" class="hidden" placeholder="wss://your-app.onrender.com" />
+    </div>
+  </div>
+
+  <!-- MAIN CHAT UI -->
+  <div id="app-screen" class="hidden">
+    <div class="sidebar">
+      <div class="section-title">Channels</div>
+      <div id="channel-list"></div>
+      <div class="section-title">Direct Messages</div>
+      <div id="dm-list"></div>
+      <div class="me" id="me-label"></div>
+    </div>
+
+    <div class="main">
+      <div class="chat-header" id="chat-header">#general</div>
+      <div class="messages" id="messages"></div>
+      <div class="composer">
+        <input id="message-input" type="text" placeholder="Message" />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    // Prefill with the default from config.js so most users never need
+    // to touch the "advanced" server field at all.
+    document.getElementById('server-input').value = DEFAULT_SERVER_URL;
+    document.getElementById('advanced-toggle').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('server-input').classList.toggle('hidden');
+    });
+  </script>
+  <script src="renderer.js"></script>
+</body>
+</html>
